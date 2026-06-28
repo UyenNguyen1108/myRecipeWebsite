@@ -18,7 +18,7 @@ export async function listRecipes(req: Request, res: Response) {
 
   const where: any = {};
   if (search) {
-    where.title = { [Op.iLike]: `%${search}%` };
+    where.title = { [Op.like]: `%${search}%` };
   }
 
   const include: any[] = [
