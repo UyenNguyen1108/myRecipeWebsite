@@ -96,6 +96,9 @@ export async function createRecipe(req: Request, res: Response) {
     await transaction.commit();
 
     const full = await RecipeModel.findByPk(recipe.id, { include: recipeIncludes });
+    if (!full) {
+      return res.status(500).json({ error: 'Failed to fetch created recipe' });
+    }
     res.status(201).json(full);
   } catch (err) {
     await transaction.rollback();
@@ -142,6 +145,9 @@ export async function updateRecipe(req: Request, res: Response) {
     await transaction.commit();
 
     const full = await RecipeModel.findByPk(recipe.id, { include: recipeIncludes });
+    if (!full) {
+      return res.status(500).json({ error: 'Failed to fetch updated recipe' });
+    }
     res.json(full);
   } catch (err) {
     await transaction.rollback();
