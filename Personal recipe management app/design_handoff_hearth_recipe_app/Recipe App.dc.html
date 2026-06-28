@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#273338"/><g transform="translate(30 28)"><rect x="0" y="0" width="40" height="40" rx="11" fill="#2B5748"/><g transform="translate(9 9)" fill="none" stroke="#EAF0EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5A4 4 0 0 1 4.8 4a5 5 0 0 1 1-1.4 4.7 4.7 0 0 1 6.6 0A5 5 0 0 1 13.4 4a4 4 0 0 1 1.3 7.5V18H3.5Z"/><line x1="3.5" y1="14.7" x2="14.7" y2="14.7"/></g></g></svg>
+</template>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/elca-design-system-019e006b-37bb-7cbb-9499-2971d771a3da/colors_and_type.css">
+<script src="_ds/elca-design-system-019e006b-37bb-7cbb-9499-2971d771a3da/_ds_bundle.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Montserrat','Segoe UI',sans-serif; background: #F1F5EC; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #C5CFBE; border-radius: 999px; border: 3px solid #F1F5EC; }
+  input, textarea, select, button { font-family: inherit; }
+  input:focus, textarea:focus, select:focus { outline: none; }
+  @keyframes rcpop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+<div style="display:flex; min-height:100vh; --accent:{{ accent }}; --accent-deep:{{ accentDeep }}; --accent-soft:{{ accentSoft }}; --sidebar:{{ sidebar }}; --sidebar-2:{{ sidebar2 }}; --sidebar-line:{{ sidebarLine }}; --sidebar-fg:{{ sidebarFg }}; --sidebar-bar:{{ sidebarBar }}; --radius:{{ radius }}; color:#2B332E;">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside style="width:256px; flex:0 0 256px; align-self:flex-start; position:sticky; top:0; height:100vh; background:var(--sidebar,#641E16); display:flex; flex-direction:column; padding:26px 0;">
+    <div style="display:flex; align-items:center; gap:12px; padding:0 24px 26px;">
+      <div style="width:40px; height:40px; border-radius:11px; background:var(--accent,#E23615); display:flex; align-items:center; justify-content:center; flex:0 0 auto;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+      </div>
+      <div>
+        <div style="font-size:19px; font-weight:700; color:var(--sidebar-fg,#fff); letter-spacing:-0.01em; line-height:1;">Hearth</div>
+        <div style="font-size:11px; font-weight:500; color:var(--sidebar-line,#8a5b52); letter-spacing:0.08em; text-transform:uppercase; margin-top:4px;">Home kitchen</div>
+      </div>
+    </div>
+
+    <div style="padding:0 14px;">
+      <div style="font-size:10.5px; font-weight:600; letter-spacing:0.13em; text-transform:uppercase; color:var(--sidebar-line,#8a5b52); padding:0 10px 10px;">Menu</div>
+
+      <button onClick="{{ navDashboard }}" style="position:relative; width:100%; display:flex; align-items:center; gap:13px; padding:11px 12px; margin-bottom:3px; border:0; cursor:pointer; border-radius:10px; font-size:14px; font-weight:600; text-align:left; transition:background 140ms; background:{{ nav.dashboard.bg }}; color:{{ nav.dashboard.fg }};">
+        <span style="position:absolute; left:-14px; top:9px; bottom:9px; width:3px; border-radius:0 3px 3px 0; background:var(--sidebar-bar,#9CB080); display:{{ nav.dashboard.bar }};"></span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </button>
+
+      <button onClick="{{ navRecipes }}" style="position:relative; width:100%; display:flex; align-items:center; gap:13px; padding:11px 12px; margin-bottom:3px; border:0; cursor:pointer; border-radius:10px; font-size:14px; font-weight:600; text-align:left; transition:background 140ms; background:{{ nav.recipes.bg }}; color:{{ nav.recipes.fg }};">
+        <span style="position:absolute; left:-14px; top:9px; bottom:9px; width:3px; border-radius:0 3px 3px 0; background:var(--sidebar-bar,#9CB080); display:{{ nav.recipes.bar }};"></span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2Z"/><path d="M22 4h-6a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22Z"/></svg>
+        Recipes
+      </button>
+
+      <button onClick="{{ navImport }}" style="position:relative; width:100%; display:flex; align-items:center; gap:13px; padding:11px 12px; margin-bottom:3px; border:0; cursor:pointer; border-radius:10px; font-size:14px; font-weight:600; text-align:left; transition:background 140ms; background:{{ nav.import.bg }}; color:{{ nav.import.fg }};">
+        <span style="position:absolute; left:-14px; top:9px; bottom:9px; width:3px; border-radius:0 3px 3px 0; background:var(--sidebar-bar,#9CB080); display:{{ nav.import.bar }};"></span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Import Recipe
+      </button>
+
+      <button onClick="{{ navPlanner }}" style="position:relative; width:100%; display:flex; align-items:center; gap:13px; padding:11px 12px; margin-bottom:3px; border:0; cursor:pointer; border-radius:10px; font-size:14px; font-weight:600; text-align:left; transition:background 140ms; background:{{ nav.planner.bg }}; color:{{ nav.planner.fg }};">
+        <span style="position:absolute; left:-14px; top:9px; bottom:9px; width:3px; border-radius:0 3px 3px 0; background:var(--sidebar-bar,#9CB080); display:{{ nav.planner.bar }};"></span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="9.5" x2="21" y2="9.5"/></svg>
+        Meal Planner
+      </button>
+
+      <button onClick="{{ navShopping }}" style="position:relative; width:100%; display:flex; align-items:center; gap:13px; padding:11px 12px; margin-bottom:3px; border:0; cursor:pointer; border-radius:10px; font-size:14px; font-weight:600; text-align:left; transition:background 140ms; background:{{ nav.shopping.bg }}; color:{{ nav.shopping.fg }};">
+        <span style="position:absolute; left:-14px; top:9px; bottom:9px; width:3px; border-radius:0 3px 3px 0; background:var(--sidebar-bar,#9CB080); display:{{ nav.shopping.bar }};"></span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.2l2.3 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.55L21 7H5.3"/></svg>
+        Shopping List
+      </button>
+
+      <button onClick="{{ navCategories }}" style="position:relative; width:100%; display:flex; align-items:center; gap:13px; padding:11px 12px; margin-bottom:3px; border:0; cursor:pointer; border-radius:10px; font-size:14px; font-weight:600; text-align:left; transition:background 140ms; background:{{ nav.categories.bg }}; color:{{ nav.categories.fg }};">
+        <span style="position:absolute; left:-14px; top:9px; bottom:9px; width:3px; border-radius:0 3px 3px 0; background:var(--sidebar-bar,#9CB080); display:{{ nav.categories.bar }};"></span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.83 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        Categories
+      </button>
+    </div>
+
+    <div style="margin-top:auto; padding:16px 18px 0;">
+      <div style="display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; background:var(--sidebar-2,#511811);">
+        <div style="width:38px; height:38px; border-radius:50%; flex:0 0 auto; background:linear-gradient(135deg,#9CB080,#618764); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:15px;">LT</div>
+        <div style="min-width:0;">
+          <div style="font-size:13.5px; font-weight:600; color:var(--sidebar-fg,#fff); line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Linh Tran</div>
+          <div style="font-size:11.5px; color:var(--sidebar-line,#8a5b52); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">linh@hearth.kitchen</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main style="flex:1; min-width:0; padding:38px 44px 64px; max-width:1340px;">
+
+    <!-- ===== DASHBOARD ===== -->
+    <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:30px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent,#E23615); margin-bottom:8px;">Saturday · June 28</div>
+          <h1 style="margin:0; font-size:32px; font-weight:700; letter-spacing:-0.02em; color:#273338;">Good evening, Linh</h1>
+        </div>
+        <div style="display:inline-flex; padding:4px; background:#fff; border:1px solid #DEE5D8; border-radius:11px; gap:2px;">
+          <button onClick="{{ setVarA }}" style="border:0; cursor:pointer; padding:8px 16px; border-radius:8px; font-size:13px; font-weight:600; white-space:nowrap; background:{{ varA.bg }}; color:{{ varA.fg }};">Overview</button>
+          <button onClick="{{ setVarB }}" style="border:0; cursor:pointer; padding:8px 16px; border-radius:8px; font-size:13px; font-weight:600; white-space:nowrap; background:{{ varB.bg }}; color:{{ varB.fg }};">Focus</button>
+        </div>
+      </div>
+
+      <!-- Variant A: Overview -->
+      <sc-if value="{{ isVarA }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:34px;">
+          <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); padding:22px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="font-size:13px; font-weight:600; color:#5B6B61;">Total Recipes</div>
+              <div style="width:38px; height:38px; border-radius:10px; background:#FBE6DC; color:#B5421F; display:flex; align-items:center; justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2Z"/><path d="M22 4h-6a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22Z"/></svg></div>
+            </div>
+            <div style="font-size:38px; font-weight:700; color:#273338; letter-spacing:-0.02em; margin-top:14px; line-height:1;">24</div>
+            <div style="font-size:12.5px; color:#8E9D93; margin-top:8px;">in your collection</div>
+          </div>
+          <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); padding:22px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="font-size:13px; font-weight:600; color:#5B6B61;">Today's Meals</div>
+              <div style="width:38px; height:38px; border-radius:10px; background:#E5F1EA; color:#2E7D4F; display:flex; align-items:center; justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M12 11V4"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 16h16"/><path d="M5 20h14"/></svg></div>
+            </div>
+            <div style="font-size:38px; font-weight:700; color:#273338; letter-spacing:-0.02em; margin-top:14px; line-height:1;">3</div>
+            <div style="font-size:12.5px; color:#8E9D93; margin-top:8px;">planned for today</div>
+          </div>
+          <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); padding:22px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="font-size:13px; font-weight:600; color:#5B6B61;">This Week's Plans</div>
+              <div style="width:38px; height:38px; border-radius:10px; background:#E1F1FB; color:#1E6FA0; display:flex; align-items:center; justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="9.5" x2="21" y2="9.5"/></svg></div>
+            </div>
+            <div style="font-size:38px; font-weight:700; color:#273338; letter-spacing:-0.02em; margin-top:14px; line-height:1;">12</div>
+            <div style="font-size:12.5px; color:#8E9D93; margin-top:8px;">meals scheduled</div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <h2 style="margin:0; font-size:20px; font-weight:700; color:#273338; letter-spacing:-0.01em;">Recent Recipes</h2>
+          <button onClick="{{ navRecipes }}" style="border:0; background:none; cursor:pointer; color:var(--accent,#E23615); font-size:13.5px; font-weight:600; display:inline-flex; align-items:center; gap:5px;">View all <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:36px;">
+          <sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
+            <button onClick="{{ r.open }}" style="text-align:left; border:1px solid #DEE5D8; background:#fff; border-radius:var(--radius,14px); overflow:hidden; cursor:pointer; padding:0; transition:transform 140ms, box-shadow 140ms;" style-hover="box-shadow:0 8px 24px rgba(58,20,16,0.10); transform:translateY(-3px);">
+              <div style="height:128px; background:{{ r.gradient }}; position:relative; display:flex; align-items:flex-end; padding:12px;">
+                <svg style="position:absolute; top:12px; right:12px; opacity:0.55;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2s2-.9 2-2V2"/><path d="M5 11v11"/><path d="M19 2v20"/><path d="M19 9c0-3 1.5-5 1.5-5"/></svg>
+                <span style="font-size:11px; font-weight:600; color:#fff; background:rgba(0,0,0,0.34); padding:4px 9px; border-radius:999px; display:inline-flex; align-items:center; gap:4px; backdrop-filter:blur(2px);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ r.timeLabel }}</span>
+              </div>
+              <div style="padding:13px 14px 16px;">
+                <div style="font-size:14.5px; font-weight:600; color:#2B332E; line-height:1.25; margin-bottom:9px;">{{ r.title }}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span style="font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; background:{{ r.cat.bg }}; color:{{ r.cat.fg }};">{{ r.cat.label }}</span>
+                  <sc-for list="{{ r.tags }}" as="t" hint-placeholder-count="1"><span style="font-size:11px; font-weight:500; padding:3px 9px; border-radius:999px; background:#EBEFE5; color:#5E6B61;">{{ t.label }}</span></sc-for>
+                </div>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+
+        <h2 style="margin:0 0 16px; font-size:20px; font-weight:700; color:#273338; letter-spacing:-0.01em;">Upcoming Meals</h2>
+        <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); overflow:hidden;">
+          <sc-for list="{{ upcoming }}" as="m" hint-placeholder-count="5">
+            <div style="display:flex; align-items:center; gap:18px; padding:15px 20px; border-bottom:{{ m.border }};">
+              <div style="width:54px; text-align:center; flex:0 0 auto;">
+                <div style="font-size:11px; font-weight:600; color:#8E9D93; text-transform:uppercase; letter-spacing:0.05em;">{{ m.mon }}</div>
+                <div style="font-size:22px; font-weight:700; color:#273338; line-height:1.05;">{{ m.day }}</div>
+              </div>
+              <div style="width:1px; height:34px; background:#DEE5D8; flex:0 0 auto;"></div>
+              <span style="font-size:11.5px; font-weight:600; padding:4px 11px; border-radius:999px; background:{{ m.type.bg }}; color:{{ m.type.fg }}; flex:0 0 auto;">{{ m.type.label }}</span>
+              <div style="font-size:15px; font-weight:600; color:#2B332E;">{{ m.name }}</div>
+              <button onClick="{{ navPlanner }}" style="margin-left:auto; border:0; background:none; cursor:pointer; color:#8E9D93; display:flex; align-items:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- Variant B: Focus -->
+      <sc-if value="{{ isVarB }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="display:grid; grid-template-columns:1.55fr 1fr; gap:20px; margin-bottom:22px;">
+          <div style="border-radius:var(--radius,14px); overflow:hidden; position:relative; background:linear-gradient(135deg,#618764,#2B5748); min-height:280px; display:flex; flex-direction:column; justify-content:flex-end; padding:28px;">
+            <svg style="position:absolute; top:22px; right:24px; opacity:0.4;" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2s2-.9 2-2V2"/><path d="M5 11v11"/><path d="M19 2v20"/><path d="M19 9c0-3 1.5-5 1.5-5"/></svg>
+            <div style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.8); margin-bottom:10px;">Tonight · Dinner</div>
+            <div style="font-size:30px; font-weight:700; color:#fff; letter-spacing:-0.02em; line-height:1.1; margin-bottom:14px;">Thai Green Curry</div>
+            <div style="display:flex; gap:18px; align-items:center; margin-bottom:20px;">
+              <span style="font-size:13px; font-weight:600; color:#fff; display:inline-flex; align-items:center; gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>40 min</span>
+              <span style="font-size:13px; font-weight:600; color:#fff; display:inline-flex; align-items:center; gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Serves 4</span>
+            </div>
+            <button onClick="{{ navDetail }}" style="align-self:flex-start; border:0; cursor:pointer; background:#fff; color:#2B5748; font-size:13.5px; font-weight:700; padding:11px 20px; border-radius:10px;">Start cooking</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); padding:18px 20px; display:flex; align-items:center; gap:16px;">
+              <div style="font-size:34px; font-weight:700; color:#2B5748; letter-spacing:-0.02em; line-height:1;">24</div>
+              <div style="font-size:13px; font-weight:600; color:#5B6B61;">Recipes in your<br>collection</div>
+            </div>
+            <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); padding:18px 20px; display:flex; align-items:center; gap:16px;">
+              <div style="font-size:34px; font-weight:700; color:#618764; letter-spacing:-0.02em; line-height:1;">3</div>
+              <div style="font-size:13px; font-weight:600; color:#5B6B61;">Meals planned<br>for today</div>
+            </div>
+            <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); padding:18px 20px; display:flex; align-items:center; gap:16px;">
+              <div style="font-size:34px; font-weight:700; color:#273338; letter-spacing:-0.02em; line-height:1;">12</div>
+              <div style="font-size:13px; font-weight:600; color:#5B6B61;">Meals scheduled<br>this week</div>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="margin:24px 0 16px; font-size:20px; font-weight:700; color:#273338; letter-spacing:-0.01em;">Today's lineup</h2>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px;">
+          <sc-for list="{{ today }}" as="r" hint-placeholder-count="3">
+            <button onClick="{{ r.open }}" style="text-align:left; border:1px solid #DEE5D8; background:#fff; border-radius:var(--radius,14px); overflow:hidden; cursor:pointer; padding:0;" style-hover="box-shadow:0 8px 24px rgba(58,20,16,0.10);">
+              <div style="height:140px; background:{{ r.gradient }};"></div>
+              <div style="padding:16px;">
+                <span style="font-size:11.5px; font-weight:600; padding:4px 11px; border-radius:999px; background:{{ r.type.bg }}; color:{{ r.type.fg }};">{{ r.type.label }}</span>
+                <div style="font-size:16px; font-weight:600; color:#2B332E; margin-top:11px;">{{ r.title }}</div>
+                <div style="font-size:12.5px; color:#8E9D93; margin-top:6px; display:inline-flex; align-items:center; gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ r.timeLabel }}</div>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- ===== RECIPE LIST ===== -->
+    <sc-if value="{{ isRecipes }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:26px;">
+        <h1 style="margin:0; font-size:30px; font-weight:700; letter-spacing:-0.02em; color:#273338;">Recipes</h1>
+        <button onClick="{{ navCreate }}" style="border:0; cursor:pointer; background:var(--accent,#E23615); color:#fff; font-size:14px; font-weight:600; padding:11px 18px; border-radius:10px; display:inline-flex; align-items:center; gap:8px;" style-hover="background:var(--accent-deep,#AF2322);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Recipe</button>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-bottom:26px; flex-wrap:wrap;">
+        <div style="position:relative; flex:1; min-width:240px;">
+          <svg style="position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#8E9D93;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search recipes..." style="width:100%; padding:11px 14px 11px 42px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px; color:#2B332E;" style-focus="border-color:var(--accent,#E23615); box-shadow:0 0 0 3px var(--accent-soft);">
+        </div>
+        <div style="position:relative;">
+          <select style="appearance:none; padding:11px 38px 11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px; color:#2B332E; font-weight:500; cursor:pointer; min-width:170px;"><option>All Categories</option><option>Italian</option><option>Vietnamese</option><option>Thai</option><option>French</option><option>Dessert</option></select>
+          <svg style="position:absolute; right:13px; top:50%; transform:translateY(-50%); pointer-events:none; color:#8E9D93;" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div style="position:relative;">
+          <select style="appearance:none; padding:11px 38px 11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px; color:#2B332E; font-weight:500; cursor:pointer; min-width:140px;"><option>All Tags</option><option>Quick</option><option>Vegetarian</option><option>Spicy</option><option>Comfort</option></select>
+          <svg style="position:absolute; right:13px; top:50%; transform:translateY(-50%); pointer-events:none; color:#8E9D93;" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+        <sc-for list="{{ recipes }}" as="r" hint-placeholder-count="8">
+          <button onClick="{{ r.open }}" style="text-align:left; border:1px solid #DEE5D8; background:#fff; border-radius:var(--radius,14px); overflow:hidden; cursor:pointer; padding:0; transition:transform 140ms, box-shadow 140ms;" style-hover="box-shadow:0 8px 24px rgba(58,20,16,0.10); transform:translateY(-3px);">
+            <div style="height:200px; background:{{ r.gradient }}; position:relative; display:flex; align-items:flex-end; padding:14px;">
+              <svg style="position:absolute; top:14px; right:14px; opacity:0.5;" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2s2-.9 2-2V2"/><path d="M5 11v11"/><path d="M19 2v20"/><path d="M19 9c0-3 1.5-5 1.5-5"/></svg>
+            </div>
+            <div style="padding:16px;">
+              <div style="font-size:16px; font-weight:600; color:#2B332E; line-height:1.25; margin-bottom:10px;">{{ r.title }}</div>
+              <div style="font-size:13px; color:#5B6B61; display:inline-flex; align-items:center; gap:6px; margin-bottom:12px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ r.timeLabel }}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span style="font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px; background:{{ r.cat.bg }}; color:{{ r.cat.fg }};">{{ r.cat.label }}</span>
+                <sc-for list="{{ r.tags }}" as="t" hint-placeholder-count="2"><span style="font-size:11.5px; font-weight:500; padding:4px 10px; border-radius:999px; background:#EBEFE5; color:#5E6B61;">{{ t.label }}</span></sc-for>
+              </div>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-top:36px;">
+        <button style="width:38px; height:38px; border:1px solid #DEE5D8; background:#fff; border-radius:9px; cursor:pointer; color:#8E9D93; display:flex; align-items:center; justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button style="width:38px; height:38px; border:0; background:var(--accent,#E23615); border-radius:9px; cursor:pointer; color:#fff; font-weight:600; font-size:14px;">1</button>
+        <button style="width:38px; height:38px; border:1px solid #DEE5D8; background:#fff; border-radius:9px; cursor:pointer; color:#2B332E; font-weight:600; font-size:14px;">2</button>
+        <button style="width:38px; height:38px; border:1px solid #DEE5D8; background:#fff; border-radius:9px; cursor:pointer; color:#2B332E; font-weight:600; font-size:14px;">3</button>
+        <button style="width:38px; height:38px; border:1px solid #DEE5D8; background:#fff; border-radius:9px; cursor:pointer; color:#2B332E; display:flex; align-items:center; justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== RECIPE DETAIL ===== -->
+    <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:880px;">
+      <button onClick="{{ navRecipes }}" style="border:0; background:none; cursor:pointer; color:#5B6B61; font-size:13.5px; font-weight:600; display:inline-flex; align-items:center; gap:6px; margin-bottom:18px; padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg><span style="white-space:nowrap;">Back to recipes</span></button>
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:22px;">
+        <h1 style="margin:0; font-size:32px; font-weight:700; letter-spacing:-0.02em; color:#273338;">Spaghetti Carbonara</h1>
+        <div style="display:flex; gap:10px; flex:0 0 auto;">
+          <button onClick="{{ navCreate }}" style="border:1px solid #DEE5D8; background:#fff; cursor:pointer; color:#2B332E; font-size:13.5px; font-weight:600; padding:10px 16px; border-radius:10px; display:inline-flex; align-items:center; gap:7px;" style-hover="border-color:#C5CFBE;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Edit</button>
+          <button style="border:1px solid #F1D6D0; background:#fff; cursor:pointer; color:#C0392B; font-size:13.5px; font-weight:600; padding:10px 16px; border-radius:10px; display:inline-flex; align-items:center; gap:7px;" style-hover="background:#FCEEEC;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button>
+        </div>
+      </div>
+
+      <div style="height:400px; border-radius:var(--radius,14px); background:linear-gradient(135deg,#EBC97A,#D49A3F); margin-bottom:26px; position:relative; display:flex; align-items:flex-end; padding:22px;">
+        <svg style="position:absolute; top:24px; right:26px; opacity:0.4;" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2s2-.9 2-2V2"/><path d="M5 11v11"/><path d="M19 2v20"/><path d="M19 9c0-3 1.5-5 1.5-5"/></svg>
+      </div>
+
+      <p style="font-size:16px; line-height:1.65; color:#48564E; margin:0 0 26px;">A Roman classic built on just a few honest ingredients — eggs, hard cheese, cured pork, and black pepper. No cream, no shortcuts. The silky sauce comes entirely from emulsifying the eggs with starchy pasta water off the heat.</p>
+
+      <div style="display:flex; gap:36px; padding:20px 0; border-top:1px solid #DEE5D8; border-bottom:1px solid #DEE5D8; margin-bottom:24px;">
+        <div style="display:flex; align-items:center; gap:11px;"><div style="width:40px; height:40px; border-radius:10px; background:#FBE6DC; color:#B5421F; display:flex; align-items:center; justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div><div><div style="font-size:12px; color:#8E9D93; font-weight:600;">Prep</div><div style="font-size:16px; font-weight:700; color:#2B332E;">10 min</div></div></div>
+        <div style="display:flex; align-items:center; gap:11px;"><div style="width:40px; height:40px; border-radius:10px; background:#FFF1DC; color:#C77A1F; display:flex; align-items:center; justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M12 11V4"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 16h16"/><path d="M5 20h14"/></svg></div><div><div style="font-size:12px; color:#8E9D93; font-weight:600;">Cook</div><div style="font-size:16px; font-weight:700; color:#2B332E;">20 min</div></div></div>
+        <div style="display:flex; align-items:center; gap:11px;"><div style="width:40px; height:40px; border-radius:10px; background:#E5F1EA; color:#2E7D4F; display:flex; align-items:center; justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div><div><div style="font-size:12px; color:#8E9D93; font-weight:600;">Servings</div><div style="font-size:16px; font-weight:700; color:#2B332E;">4</div></div></div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:36px;">
+        <span style="font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px; background:#FBE6DC; color:#B5421F;">Italian</span>
+        <span style="font-size:12px; font-weight:500; padding:5px 12px; border-radius:999px; background:#EBEFE5; color:#5E6B61;">Quick</span>
+        <span style="font-size:12px; font-weight:500; padding:5px 12px; border-radius:999px; background:#EBEFE5; color:#5E6B61;">Pasta</span>
+        <span style="font-size:12px; font-weight:500; padding:5px 12px; border-radius:999px; background:#EBEFE5; color:#5E6B61;">Comfort</span>
+      </div>
+
+      <h2 style="margin:0 0 16px; font-size:21px; font-weight:700; color:#273338;">Ingredients</h2>
+      <div style="margin-bottom:38px;">
+        <sc-for list="{{ ingredients }}" as="ing" hint-placeholder-count="5">
+          <div style="display:flex; align-items:center; gap:14px; padding:11px 0; border-bottom:1px solid #E7EDE2;">
+            <span style="width:10px; height:10px; flex:0 0 auto; background:var(--accent,#E23615); clip-path:polygon(8% 0, 100% 6%, 96% 100%, 4% 94%);"></span>
+            <span style="font-size:15px; font-weight:700; color:#2B332E; min-width:78px;">{{ ing.amount }}</span>
+            <span style="font-size:15px; color:#48564E;">{{ ing.name }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <h2 style="margin:0 0 18px; font-size:21px; font-weight:700; color:#273338;">Instructions</h2>
+      <div style="margin-bottom:34px;">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+          <div style="display:flex; gap:16px; margin-bottom:20px;">
+            <div style="width:30px; height:30px; flex:0 0 auto; border-radius:50%; background:var(--accent-soft); color:var(--accent,#E23615); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px;">{{ st.n }}</div>
+            <p style="margin:0; font-size:15.5px; line-height:1.6; color:#48564E; padding-top:3px;">{{ st.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="padding-top:22px; border-top:1px solid #DEE5D8;">
+        <span style="font-size:13px; color:#8E9D93; font-weight:600;">Source: </span>
+        <a href="#" style="font-size:13.5px; color:var(--accent,#E23615); font-weight:600; border-bottom:1px solid currentColor; display:inline-flex; align-items:center; gap:5px;">seriouseats.com/carbonara <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== CREATE / EDIT FORM ===== -->
+    <sc-if value="{{ isCreate }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:720px;">
+      <h1 style="margin:0 0 28px; font-size:30px; font-weight:700; letter-spacing:-0.02em; color:#273338;">Create Recipe</h1>
+
+      <div style="margin-bottom:20px;">
+        <label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Title</label>
+        <input type="text" placeholder="e.g. Spaghetti Carbonara" style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px;" style-focus="border-color:var(--accent,#E23615); box-shadow:0 0 0 3px var(--accent-soft);">
+      </div>
+      <div style="margin-bottom:20px;">
+        <label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Description</label>
+        <textarea rows="3" placeholder="A short description of the dish..." style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px; resize:vertical; line-height:1.5;" style-focus="border-color:var(--accent,#E23615); box-shadow:0 0 0 3px var(--accent-soft);"></textarea>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px;">
+        <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Servings</label><input type="number" value="4" style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px;" style-focus="border-color:var(--accent,#E23615); box-shadow:0 0 0 3px var(--accent-soft);"></div>
+        <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Prep (min)</label><input type="number" value="10" style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px;" style-focus="border-color:var(--accent,#E23615); box-shadow:0 0 0 3px var(--accent-soft);"></div>
+        <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Cook (min)</label><input type="number" value="20" style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px;" style-focus="border-color:var(--accent,#E23615); box-shadow:0 0 0 3px var(--accent-soft);"></div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Photo</label>
+        <div style="border:2px dashed #C5CFBE; border-radius:var(--radius,14px); background:#F4F7F0; padding:22px; display:flex; align-items:center; gap:18px;">
+          <div style="width:84px; height:84px; flex:0 0 auto; border-radius:10px; background:linear-gradient(135deg,#EBC97A,#D49A3F);"></div>
+          <div>
+            <div style="font-size:14px; font-weight:600; color:#2B332E; display:inline-flex; align-items:center; gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#E23615)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l-4-4-4 4"/><path d="M12 12v9"/><path d="M20.4 18.4A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/></svg>Drag &amp; drop an image</div>
+            <div style="font-size:12.5px; color:#8E9D93; margin-top:6px;">or <span style="color:var(--accent,#E23615); font-weight:600; cursor:pointer;">browse files</span> — PNG, JPG up to 5MB</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:28px;">
+        <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Categories</label>
+          <div style="border:1px solid #DEE5D8; border-radius:10px; background:#fff; padding:8px 10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-height:44px;">
+            <span style="font-size:12px; font-weight:600; padding:4px 9px 4px 10px; border-radius:999px; background:#FBE6DC; color:#B5421F; display:inline-flex; align-items:center; gap:6px;">Italian <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+            <span style="font-size:13px; color:#8E9D93;">Add category...</span>
+          </div>
+        </div>
+        <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Tags</label>
+          <div style="border:1px solid #DEE5D8; border-radius:10px; background:#fff; padding:8px 10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-height:44px;">
+            <span style="font-size:12px; font-weight:500; padding:4px 9px 4px 10px; border-radius:999px; background:#EBEFE5; color:#5E6B61; display:inline-flex; align-items:center; gap:6px;">Quick <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+            <span style="font-size:12px; font-weight:500; padding:4px 9px 4px 10px; border-radius:999px; background:#EBEFE5; color:#5E6B61; display:inline-flex; align-items:center; gap:6px;">Pasta <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+            <span style="font-size:13px; color:#8E9D93;">Add tag...</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <h2 style="margin:0; font-size:18px; font-weight:700; color:#273338;">Ingredients</h2>
+      </div>
+      <div style="margin-bottom:12px;">
+        <sc-for list="{{ formIngredients }}" as="fi" hint-placeholder-count="3">
+          <div style="display:flex; gap:10px; margin-bottom:10px; align-items:center;">
+            <input type="text" value="{{ fi.q }}" placeholder="Qty" style="width:74px; flex:0 0 auto; padding:10px 12px; border:1px solid #DEE5D8; border-radius:9px; background:#fff; font-size:14px;" style-focus="border-color:var(--accent,#E23615);">
+            <input type="text" value="{{ fi.u }}" placeholder="Unit" style="width:90px; flex:0 0 auto; padding:10px 12px; border:1px solid #DEE5D8; border-radius:9px; background:#fff; font-size:14px;" style-focus="border-color:var(--accent,#E23615);">
+            <input type="text" value="{{ fi.n }}" placeholder="Ingredient name" style="flex:1; padding:10px 12px; border:1px solid #DEE5D8; border-radius:9px; background:#fff; font-size:14px;" style-focus="border-color:var(--accent,#E23615);">
+            <button onClick="{{ fi.remove }}" style="width:38px; height:38px; flex:0 0 auto; border:1px solid #F1D6D0; background:#fff; border-radius:9px; cursor:pointer; color:#C0392B; display:flex; align-items:center; justify-content:center;" style-hover="background:#FCEEEC;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+        </sc-for>
+      </div>
+      <button onClick="{{ addIngredient }}" style="width:100%; border:1.5px dashed #C5CFBE; background:none; cursor:pointer; color:#5B6B61; font-size:13.5px; font-weight:600; padding:11px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; gap:7px; margin-bottom:30px;" style-hover="border-color:var(--accent,#E23615); color:var(--accent,#E23615);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Ingredient</button>
+
+      <h2 style="margin:0 0 14px; font-size:18px; font-weight:700; color:#273338;">Steps</h2>
+      <div style="margin-bottom:12px;">
+        <sc-for list="{{ formSteps }}" as="fs" hint-placeholder-count="2">
+          <div style="display:flex; gap:12px; margin-bottom:12px; align-items:flex-start;">
+            <div style="width:30px; height:30px; flex:0 0 auto; border-radius:50%; background:var(--accent-soft); color:var(--accent,#E23615); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; margin-top:5px;">{{ fs.n }}</div>
+            <textarea rows="2" placeholder="Describe this step..." style="flex:1; padding:10px 12px; border:1px solid #DEE5D8; border-radius:9px; background:#fff; font-size:14px; resize:vertical; line-height:1.5;" style-focus="border-color:var(--accent,#E23615);">{{ fs.text }}</textarea>
+            <button onClick="{{ fs.remove }}" style="width:38px; height:38px; flex:0 0 auto; border:1px solid #F1D6D0; background:#fff; border-radius:9px; cursor:pointer; color:#C0392B; display:flex; align-items:center; justify-content:center; margin-top:5px;" style-hover="background:#FCEEEC;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+        </sc-for>
+      </div>
+      <button onClick="{{ addStep }}" style="width:100%; border:1.5px dashed #C5CFBE; background:none; cursor:pointer; color:#5B6B61; font-size:13.5px; font-weight:600; padding:11px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; gap:7px; margin-bottom:34px;" style-hover="border-color:var(--accent,#E23615); color:var(--accent,#E23615);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Step</button>
+
+      <button onClick="{{ navDetail }}" style="width:100%; border:0; cursor:pointer; background:var(--accent,#E23615); color:#fff; font-size:15px; font-weight:700; padding:15px; border-radius:11px;" style-hover="background:var(--accent-deep,#AF2322);">Create Recipe</button>
+    </div>
+    </sc-if>
+
+    <!-- ===== IMPORT ===== -->
+    <sc-if value="{{ isImport }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:720px;">
+      <h1 style="margin:0 0 8px; font-size:30px; font-weight:700; letter-spacing:-0.02em; color:#273338;">Import Recipe</h1>
+      <p style="margin:0 0 26px; font-size:15px; color:#5B6B61;">Bring a recipe in from a link or paste it as plain text — we'll parse it into a clean, editable recipe.</p>
+
+      <sc-if value="{{ notPreview }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="display:inline-flex; padding:4px; background:#fff; border:1px solid #DEE5D8; border-radius:11px; gap:2px; margin-bottom:24px;">
+          <button onClick="{{ setTabUrl }}" style="border:0; cursor:pointer; padding:9px 20px; border-radius:8px; font-size:13.5px; font-weight:600; white-space:nowrap; background:{{ tabUrl.bg }}; color:{{ tabUrl.fg }};">From URL</button>
+          <button onClick="{{ setTabText }}" style="border:0; cursor:pointer; padding:9px 20px; border-radius:8px; font-size:13.5px; font-weight:600; white-space:nowrap; background:{{ tabText.bg }}; color:{{ tabText.fg }};">From Text</button>
+        </div>
+
+        <sc-if value="{{ isTabUrl }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); padding:28px;">
+          <label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:9px;">Recipe URL</label>
+          <input type="text" placeholder="Paste recipe URL here..." style="width:100%; padding:13px 16px; border:1px solid #DEE5D8; border-radius:10px; background:#F4F7F0; font-size:15px; margin-bottom:18px;" style-focus="border-color:var(--accent,#E23615); box-shadow:0 0 0 3px var(--accent-soft); background:#fff;">
+          <button onClick="{{ doParse }}" style="border:0; cursor:pointer; background:var(--accent,#E23615); color:#fff; font-size:14px; font-weight:600; padding:12px 22px; border-radius:10px; display:inline-flex; align-items:center; gap:8px;" style-hover="background:var(--accent-deep,#AF2322);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span style="white-space:nowrap;">Import from URL</span></button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isTabText }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); padding:28px;">
+          <label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:9px;">Recipe text</label>
+          <textarea rows="12" placeholder="Paste your recipe text here..." style="width:100%; padding:14px 16px; border:1px solid #DEE5D8; border-radius:10px; background:#F4F7F0; font-size:14.5px; resize:vertical; line-height:1.6; margin-bottom:16px;" style-focus="border-color:var(--accent,#E23615); box-shadow:0 0 0 3px var(--accent-soft); background:#fff;"></textarea>
+          <div style="display:flex; gap:12px;">
+            <button style="border:1px solid #DEE5D8; background:#fff; cursor:pointer; color:#2B332E; font-size:14px; font-weight:600; padding:12px 20px; border-radius:10px; display:inline-flex; align-items:center; gap:8px;" style-hover="border-color:#C5CFBE;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Attach Image</button>
+            <button onClick="{{ doParse }}" style="border:0; cursor:pointer; background:var(--accent,#E23615); color:#fff; font-size:14px; font-weight:600; padding:12px 22px; border-radius:10px;" style-hover="background:var(--accent-deep,#AF2322);">Parse &amp; Preview</button>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+      <!-- Import preview state -->
+      <sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; background:#E5F1EA; border:1px solid #c5e3d2; border-radius:10px; padding:12px 16px; margin-bottom:24px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span style="font-size:13.5px; font-weight:600; color:#2E7D4F;">Recipe parsed — review and edit before saving.</span>
+        </div>
+
+        <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); padding:28px;">
+          <div style="margin-bottom:18px;"><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Title</label><input type="text" value="Classic Beef Pho" style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px;" style-focus="border-color:var(--accent,#E23615);"></div>
+          <div style="margin-bottom:18px;"><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Description</label><textarea rows="2" style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px; line-height:1.5; resize:vertical;" style-focus="border-color:var(--accent,#E23615);">A fragrant Vietnamese noodle soup with a slow-simmered beef broth, rice noodles, and fresh herbs.</textarea></div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px;">
+            <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Servings</label><input type="number" value="6" style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px;"></div>
+            <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Prep (min)</label><input type="number" value="25" style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px;"></div>
+            <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Cook (min)</label><input type="number" value="180" style="width:100%; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px;"></div>
+          </div>
+          <div style="margin-bottom:18px;">
+            <label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Photo</label>
+            <div style="border:2px dashed #C5CFBE; border-radius:12px; background:#F4F7F0; padding:18px; display:flex; align-items:center; gap:16px;">
+              <div style="width:70px; height:70px; flex:0 0 auto; border-radius:10px; background:linear-gradient(135deg,#E0913B,#B5591F);"></div>
+              <div style="font-size:13px; color:#8E9D93;">Drop an image or <span style="color:var(--accent,#E23615); font-weight:600; cursor:pointer;">browse</span></div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:22px;">
+            <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Categories</label><div style="border:1px solid #DEE5D8; border-radius:10px; padding:8px 10px; min-height:44px; display:flex; gap:6px; align-items:center;"><span style="font-size:12px; font-weight:600; padding:4px 11px; border-radius:999px; background:#E4F0EA; color:#2E7D4F;">Vietnamese</span></div></div>
+            <div><label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:8px;">Tags</label><div style="border:1px solid #DEE5D8; border-radius:10px; padding:8px 10px; min-height:44px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span style="font-size:12px; font-weight:500; padding:4px 11px; border-radius:999px; background:#EBEFE5; color:#5E6B61;">Soup</span><span style="font-size:12px; font-weight:500; padding:4px 11px; border-radius:999px; background:#EBEFE5; color:#5E6B61;">Comfort</span></div></div>
+          </div>
+
+          <div style="margin-bottom:22px;">
+            <label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:10px;">Ingredients <span style="color:#8E9D93; font-weight:500;">(parsed)</span></label>
+            <div style="background:#F4F7F0; border:1px solid #E7EDE2; border-radius:10px; padding:6px 16px;">
+              <sc-for list="{{ previewIngredients }}" as="pi" hint-placeholder-count="4"><div style="display:flex; gap:12px; padding:8px 0; border-bottom:{{ pi.border }};"><span style="font-size:14px; font-weight:700; color:#2B332E; min-width:70px;">{{ pi.amount }}</span><span style="font-size:14px; color:#48564E;">{{ pi.name }}</span></div></sc-for>
+            </div>
+          </div>
+          <div style="margin-bottom:26px;">
+            <label style="display:block; font-size:13px; font-weight:600; color:#2B332E; margin-bottom:10px;">Steps <span style="color:#8E9D93; font-weight:500;">(parsed)</span></label>
+            <div style="background:#F4F7F0; border:1px solid #E7EDE2; border-radius:10px; padding:14px 16px;">
+              <sc-for list="{{ previewSteps }}" as="ps" hint-placeholder-count="3"><div style="display:flex; gap:12px; margin-bottom:12px;"><div style="width:24px; height:24px; flex:0 0 auto; border-radius:50%; background:var(--accent-soft); color:var(--accent,#E23615); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px;">{{ ps.n }}</div><p style="margin:0; font-size:14px; line-height:1.55; color:#48564E;">{{ ps.text }}</p></div></sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px;">
+            <button onClick="{{ navRecipes }}" style="border:0; cursor:pointer; background:var(--accent,#E23615); color:#fff; font-size:14px; font-weight:700; padding:13px 24px; border-radius:10px;" style-hover="background:var(--accent-deep,#AF2322);">Save Recipe</button>
+            <button onClick="{{ cancelPreview }}" style="border:1px solid #DEE5D8; cursor:pointer; background:#fff; color:#2B332E; font-size:14px; font-weight:600; padding:13px 24px; border-radius:10px;" style-hover="border-color:#C5CFBE;">Cancel</button>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- ===== MEAL PLANNER ===== -->
+    <sc-if value="{{ isPlanner }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:26px; flex-wrap:wrap;">
+        <h1 style="margin:0; font-size:30px; font-weight:700; letter-spacing:-0.02em; color:#273338;">Meal Planner</h1>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button style="width:38px; height:38px; border:1px solid #DEE5D8; background:#fff; border-radius:9px; cursor:pointer; color:#5B6B61; display:flex; align-items:center; justify-content:center;" style-hover="border-color:#C5CFBE;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button style="border:1px solid #DEE5D8; background:#fff; border-radius:9px; cursor:pointer; color:#2B332E; font-size:13.5px; font-weight:600; padding:9px 16px; white-space:nowrap;">Jun 22 – 28 · This Week</button>
+          <button style="width:38px; height:38px; border:1px solid #DEE5D8; background:#fff; border-radius:9px; cursor:pointer; color:#5B6B61; display:flex; align-items:center; justify-content:center;" style-hover="border-color:#C5CFBE;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); overflow:hidden;">
+        <div style="display:grid; grid-template-columns:90px repeat(7,1fr);">
+          <div style="border-bottom:1px solid #DEE5D8; border-right:1px solid #DEE5D8;"></div>
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+            <div style="padding:14px 10px; text-align:center; border-bottom:1px solid #DEE5D8; border-right:{{ d.border }}; background:{{ d.bg }};">
+              <div style="font-size:11.5px; font-weight:600; color:#8E9D93; text-transform:uppercase; letter-spacing:0.05em;">{{ d.dow }}</div>
+              <div style="font-size:18px; font-weight:700; color:{{ d.dateColor }}; margin-top:3px;">{{ d.date }}</div>
+            </div>
+          </sc-for>
+
+          <sc-for list="{{ plannerRows }}" as="row" hint-placeholder-count="4">
+            <div style="padding:14px 12px; border-bottom:{{ row.border }}; border-right:1px solid #DEE5D8; display:flex; align-items:flex-start;">
+              <span style="font-size:13px; font-weight:700; color:{{ row.color }}; display:inline-flex; align-items:center; gap:7px;"><span style="width:9px; height:9px; border-radius:2px; background:{{ row.color }};"></span>{{ row.label }}</span>
+            </div>
+            <sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="7">
+              <div style="padding:8px; border-bottom:{{ row.border }}; border-right:{{ c.border }}; min-height:76px; position:relative;">
+                <sc-if value="{{ c.hasRecipe }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:{{ row.soft }}; border-radius:8px; padding:8px 9px; display:flex; align-items:flex-start; justify-content:space-between; gap:6px;">
+                    <span style="font-size:12px; font-weight:600; color:{{ row.color }}; line-height:1.25;">{{ c.recipe }}</span>
+                    <button onClick="{{ c.remove }}" style="border:0; background:none; cursor:pointer; color:{{ row.color }}; opacity:0.6; flex:0 0 auto; padding:0; display:flex;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ c.editing }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute; left:6px; right:6px; top:6px; z-index:5; background:#fff; border:1px solid #DEE5D8; border-radius:9px; box-shadow:0 10px 28px rgba(58,20,16,0.16); padding:5px; animation:rcpop 130ms ease-out;">
+                    <div style="display:flex; align-items:center; gap:6px; padding:5px 7px; border-bottom:1px solid #E7EDE2; margin-bottom:3px;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E9D93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      <input type="text" placeholder="Search..." style="border:0; font-size:12px; width:100%; background:none;">
+                    </div>
+                    <sc-for list="{{ c.options }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="width:100%; text-align:left; border:0; background:none; cursor:pointer; font-size:12.5px; color:#2B332E; padding:6px 7px; border-radius:6px;" style-hover="background:#F1F5EC;">{{ o.label }}</button></sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ c.empty }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ c.add }}" style="width:100%; height:60px; border:1.5px dashed #E4DDD4; background:none; border-radius:8px; cursor:pointer; color:#AFBCB0; display:flex; align-items:center; justify-content:center;" style-hover="border-color:var(--accent,#E23615); color:var(--accent,#E23615);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+                </sc-if>
+              </div>
+            </sc-for>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== SHOPPING LIST ===== -->
+    <sc-if value="{{ isShopping }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:760px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:8px; flex-wrap:wrap;">
+        <h1 style="margin:0; font-size:30px; font-weight:700; letter-spacing:-0.02em; color:#273338;">Shopping List</h1>
+        <div style="position:relative;">
+          <select style="appearance:none; padding:10px 38px 10px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:13.5px; color:#2B332E; font-weight:600; cursor:pointer;"><option>Week of Jun 22 – 28</option><option>Week of Jun 29 – Jul 5</option></select>
+          <svg style="position:absolute; right:13px; top:50%; transform:translateY(-50%); pointer-events:none; color:#8E9D93;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <p style="margin:0 0 26px; font-size:14px; color:#8E9D93;">{{ shoppingCount }} ingredients across this week's planned meals</p>
+
+      <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); overflow:hidden;">
+        <sc-for list="{{ shoppingGroups }}" as="g" hint-placeholder-count="5">
+          <div>
+            <div style="padding:9px 20px; background:#F4F7F0; border-bottom:1px solid #E7EDE2; font-size:13px; font-weight:700; color:var(--accent,#E23615); letter-spacing:0.05em;">{{ g.letter }}</div>
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+              <div style="display:flex; align-items:center; gap:14px; padding:14px 20px; border-bottom:1px solid #E7EDE2;">
+                <button onClick="{{ it.toggle }}" style="width:22px; height:22px; flex:0 0 auto; border-radius:6px; cursor:pointer; display:flex; align-items:center; justify-content:center; border:{{ it.boxBorder }}; background:{{ it.boxBg }};">
+                  <sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></sc-if>
+                </button>
+                <span style="font-size:15px; font-weight:700; min-width:64px; color:{{ it.amountColor }}; text-decoration:{{ it.strike }};">{{ it.amount }}</span>
+                <span style="font-size:15px; flex:1; color:{{ it.nameColor }}; text-decoration:{{ it.strike }};">{{ it.name }}</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                  <sc-for list="{{ it.recipes }}" as="rc" hint-placeholder-count="1"><span style="font-size:11px; font-weight:500; padding:3px 9px; border-radius:999px; background:#EBEFE5; color:#5E6B61;">{{ rc.label }}</span></sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== CATEGORIES & TAGS ===== -->
+    <sc-if value="{{ isCategories }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:680px;">
+      <h1 style="margin:0 0 24px; font-size:30px; font-weight:700; letter-spacing:-0.02em; color:#273338;">Categories &amp; Tags</h1>
+
+      <div style="display:inline-flex; padding:4px; background:#fff; border:1px solid #DEE5D8; border-radius:11px; gap:2px; margin-bottom:24px;">
+        <button onClick="{{ setCatCategories }}" style="border:0; cursor:pointer; padding:9px 22px; border-radius:8px; font-size:13.5px; font-weight:600; white-space:nowrap; background:{{ catTabCat.bg }}; color:{{ catTabCat.fg }};">Categories</button>
+        <button onClick="{{ setCatTags }}" style="border:0; cursor:pointer; padding:9px 22px; border-radius:8px; font-size:13.5px; font-weight:600; white-space:nowrap; background:{{ catTabTag.bg }}; color:{{ catTabTag.fg }};">Tags</button>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-bottom:22px;">
+        <input type="text" placeholder="{{ catPlaceholder }}" style="flex:1; padding:11px 14px; border:1px solid #DEE5D8; border-radius:10px; background:#fff; font-size:14px;" style-focus="border-color:var(--accent,#E23615); box-shadow:0 0 0 3px var(--accent-soft);">
+        <button style="border:0; cursor:pointer; background:var(--accent,#E23615); color:#fff; font-size:14px; font-weight:600; padding:11px 22px; border-radius:10px; display:inline-flex; align-items:center; gap:7px;" style-hover="background:var(--accent-deep,#AF2322);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button>
+      </div>
+
+      <div style="background:#fff; border:1px solid #DEE5D8; border-radius:var(--radius,14px); overflow:hidden;">
+        <div style="display:flex; padding:12px 20px; border-bottom:1px solid #DEE5D8; background:#F4F7F0;">
+          <div style="flex:1; font-size:12px; font-weight:700; color:#8E9D93; text-transform:uppercase; letter-spacing:0.06em;">Name</div>
+          <div style="width:90px; font-size:12px; font-weight:700; color:#8E9D93; text-transform:uppercase; letter-spacing:0.06em; text-align:right;">Actions</div>
+        </div>
+        <sc-for list="{{ catRows }}" as="row" hint-placeholder-count="6">
+          <div style="display:flex; align-items:center; padding:13px 20px; border-bottom:1px solid #E7EDE2;">
+            <div style="flex:1;">
+              <sc-if value="{{ row.editing }}" hint-placeholder-val="{{ false }}">
+                <input type="text" value="{{ row.name }}" style="width:60%; padding:7px 11px; border:1px solid var(--accent,#E23615); border-radius:8px; background:#fff; font-size:14px; font-weight:600;">
+              </sc-if>
+              <sc-if value="{{ row.notEditing }}" hint-placeholder-val="{{ true }}">
+                <span style="font-size:15px; font-weight:600; color:#2B332E; display:inline-flex; align-items:center; gap:10px;"><span style="width:10px; height:10px; border-radius:3px; background:{{ row.dot }};"></span>{{ row.name }}</span>
+              </sc-if>
+            </div>
+            <div style="width:90px; display:flex; gap:8px; justify-content:flex-end;">
+              <sc-if value="{{ row.editing }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ row.save }}" style="width:34px; height:34px; border:0; background:#E5F1EA; border-radius:8px; cursor:pointer; color:#2E7D4F; display:flex; align-items:center; justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+                <button onClick="{{ row.cancel }}" style="width:34px; height:34px; border:0; background:#EBEFE5; border-radius:8px; cursor:pointer; color:#5B6B61; display:flex; align-items:center; justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+              </sc-if>
+              <sc-if value="{{ row.notEditing }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ row.edit }}" style="width:34px; height:34px; border:1px solid #DEE5D8; background:#fff; border-radius:8px; cursor:pointer; color:#5B6B61; display:flex; align-items:center; justify-content:center;" style-hover="border-color:#C5CFBE; color:#2B332E;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
+                <button style="width:34px; height:34px; border:1px solid #F1D6D0; background:#fff; border-radius:8px; cursor:pointer; color:#C0392B; display:flex; align-items:center; justify-content:center;" style-hover="background:#FCEEEC;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#618764&quot;,&quot;options&quot;:[&quot;#2B5748&quot;,&quot;#618764&quot;,&quot;#9CB080&quot;,&quot;#273338&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;sidebarTone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;pine&quot;,&quot;options&quot;:[&quot;forest&quot;,&quot;pine&quot;,&quot;sage&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;cardCorners&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;rounded&quot;,&quot;options&quot;:[&quot;rounded&quot;,&quot;square&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;}}">
+class Component extends DCLogic {
+  state = {
+    page: 'dashboard',
+    dashVar: 'a',
+    importTab: 'url',
+    importPreview: false,
+    catTab: 'categories',
+    plannerEditing: null,
+    planner: {
+      '0-0': 'Avocado Toast', '0-3': 'Pho Bo',
+      '1-1': 'Banh Mi', '1-4': 'Caprese Salad',
+      '2-0': 'Beef Bourguignon', '2-3': 'Thai Green Curry', '2-6': 'Lemon Tart',
+      '3-2': 'Lemon Tart'
+    },
+    checked: { 'Eggs': true, 'Garlic': true },
+    formIngredients: [
+      { q: '200', u: 'g', n: 'Spaghetti' },
+      { q: '150', u: 'g', n: 'Pancetta' },
+      { q: '2', u: 'pcs', n: 'Egg yolks' }
+    ],
+    formSteps: [
+      'Bring a large pot of salted water to a boil and cook the spaghetti until al dente.',
+      'Meanwhile, fry the pancetta in a dry pan until golden and crisp.'
+    ],
+    catEditing: null,
+    catNames: {
+      categories: ['Italian', 'Vietnamese', 'Thai', 'French', 'Breakfast', 'Dessert'],
+      tags: ['Quick', 'Vegetarian', 'Spicy', 'Comfort', 'Soup', 'Baking']
+    }
+  };
+
+  shade(hex, p) {
+    try {
+      const n = parseInt(hex.slice(1), 16);
+      let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      r = Math.round(r * (1 - p)); g = Math.round(g * (1 - p)); b = Math.round(b * (1 - p));
+      return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    } catch (e) { return hex; }
+  }
+  hexA(hex, a) {
+    try {
+      const n = parseInt(hex.slice(1), 16);
+      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    } catch (e) { return 'rgba(226,54,21,' + a + ')'; }
+  }
+
+  go(p) { this.setState({ page: p, importPreview: false, plannerEditing: null, catEditing: null }); }
+
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accentColor || '#2B5748';
+    const accentDeep = this.shade(accent, 0.18);
+    const accentSoft = this.hexA(accent, 0.12);
+    const tone = this.props.sidebarTone || 'forest';
+    const TONES = {
+      forest: { bg: '#273338', line: '#7E8C84', fg: '#EAF0EC', idle: '#9FB1A6', light: false, bar: '#9CB080' },
+      pine:   { bg: '#2B5748', line: '#7DA290', fg: '#EAF3ED', idle: '#A6C4B4', light: false, bar: '#9CB080' },
+      sage:   { bg: '#DCE6D2', line: '#7E9079', fg: '#27352A', idle: '#5E7059', light: true,  bar: '#2B5748' }
+    };
+    const T = TONES[tone] || TONES.forest;
+    const sidebar = T.bg;
+    const sidebar2 = T.light ? this.shade(sidebar, 0.07) : this.shade(sidebar, 0.22);
+    const sidebarLine = T.line;
+    const sidebarFg = T.fg;
+    const sidebarBar = T.bar;
+    const corners = this.props.cardCorners || 'rounded';
+    const radius = corners === 'square' ? '4px' : '14px';
+
+    // ---- gradients
+    const G = {
+      cream: 'linear-gradient(135deg,#EBC97A,#D49A3F)',
+      tomato: 'linear-gradient(135deg,#E2632F,#C2391C)',
+      herb: 'linear-gradient(135deg,#5FA86F,#2E7D4F)',
+      teal: 'linear-gradient(135deg,#618764,#2B5748)',
+      spice: 'linear-gradient(135deg,#E0913B,#B5591F)',
+      wine: 'linear-gradient(135deg,#A4456B,#6E2742)',
+      lemon: 'linear-gradient(135deg,#F2D24E,#D9A21E)',
+      ocean: 'linear-gradient(135deg,#46A9D2,#1E6FA0)'
+    };
+    const CAT = {
+      Italian: ['#FBE6DC', '#B5421F'], Vietnamese: ['#E4F0EA', '#2E7D4F'],
+      Thai: ['#FBEFD6', '#B5781F'], French: ['#EEE0EB', '#7E3A66'],
+      Breakfast: ['#FDEEDA', '#C77A1F'], Dessert: ['#FBE2EC', '#B23E6B']
+    };
+    const MEAL = {
+      Breakfast: ['#FFF1DC', '#C77A1F'], Lunch: ['#E5F1EA', '#2E7D4F'],
+      Dinner: ['#E1F1FB', '#1E6FA0'], Snack: ['#FCE3EC', '#B23E6B']
+    };
+    const cat = (n) => ({ label: n, bg: (CAT[n] || ['#EBEFE5', '#5E6B61'])[0], fg: (CAT[n] || ['#EBEFE5', '#5E6B61'])[1] });
+    const meal = (n) => ({ label: n, bg: MEAL[n][0], fg: MEAL[n][1] });
+    const tags = (arr) => arr.map(t => ({ label: t }));
+
+    const RAW = [
+      { title: 'Spaghetti Carbonara', timeLabel: '30 min', gradient: G.cream, c: 'Italian', t: ['Quick', 'Pasta'] },
+      { title: 'Beef Pho', timeLabel: '50 min', gradient: G.spice, c: 'Vietnamese', t: ['Soup', 'Comfort'] },
+      { title: 'Avocado Toast', timeLabel: '10 min', gradient: G.herb, c: 'Breakfast', t: ['Quick', 'Veg'] },
+      { title: 'Thai Green Curry', timeLabel: '40 min', gradient: G.teal, c: 'Thai', t: ['Spicy', 'Curry'] },
+      { title: 'Beef Bourguignon', timeLabel: '3 h', gradient: G.wine, c: 'French', t: ['Slow', 'Hearty'] },
+      { title: 'Caprese Salad', timeLabel: '15 min', gradient: G.tomato, c: 'Italian', t: ['Fresh', 'Quick'] },
+      { title: 'Banh Mi', timeLabel: '25 min', gradient: G.spice, c: 'Vietnamese', t: ['Quick', 'Sandwich'] },
+      { title: 'Lemon Tart', timeLabel: '1 h 30 m', gradient: G.lemon, c: 'Dessert', t: ['Baking', 'Sweet'] }
+    ];
+    const mkRecipe = (r) => ({ title: r.title, timeLabel: r.timeLabel, gradient: r.gradient, cat: cat(r.c), tags: tags(r.t), open: () => this.go('detail') });
+    const recipes = RAW.map(mkRecipe);
+    const recent = recipes.slice(0, 4);
+
+    const today = [
+      { title: 'Avocado Toast', timeLabel: '10 min', gradient: G.herb, type: meal('Breakfast'), open: () => this.go('detail') },
+      { title: 'Banh Mi', timeLabel: '25 min', gradient: G.spice, type: meal('Lunch'), open: () => this.go('detail') },
+      { title: 'Thai Green Curry', timeLabel: '40 min', gradient: G.teal, type: meal('Dinner'), open: () => this.go('detail') }
+    ];
+
+    const upRaw = [
+      { mon: 'JUN', day: '28', type: 'Breakfast', name: 'Avocado Toast' },
+      { mon: 'JUN', day: '28', type: 'Lunch', name: 'Banh Mi' },
+      { mon: 'JUN', day: '28', type: 'Dinner', name: 'Thai Green Curry' },
+      { mon: 'JUN', day: '29', type: 'Breakfast', name: 'Beef Pho' },
+      { mon: 'JUN', day: '29', type: 'Dinner', name: 'Beef Bourguignon' }
+    ];
+    const upcoming = upRaw.map((m, i) => ({ ...m, type: meal(m.type), border: i === upRaw.length - 1 ? 'none' : '1px solid #E7EDE2' }));
+
+    const ingredients = [
+      { amount: '200 g', name: 'Spaghetti' },
+      { amount: '150 g', name: 'Pancetta or guanciale, diced' },
+      { amount: '2', name: 'Whole eggs' },
+      { amount: '2', name: 'Egg yolks' },
+      { amount: '50 g', name: 'Pecorino Romano, grated' },
+      { amount: '1 tsp', name: 'Black pepper, freshly ground' }
+    ];
+    const stepTexts = [
+      'Bring a large pot of salted water to a boil and cook the spaghetti until al dente.',
+      'Whisk the eggs, yolks, grated pecorino and black pepper together in a bowl.',
+      'Fry the pancetta in a dry pan over medium heat until golden and crisp.',
+      'Drain the pasta, reserving a cup of the starchy water, then toss with the pancetta off the heat.',
+      'Stir in the egg mixture, loosening with pasta water until silky. Serve immediately.'
+    ];
+    const steps = stepTexts.map((t, i) => ({ n: i + 1, text: t }));
+
+    // ---- form
+    const formIngredients = s.formIngredients.map((fi, i) => ({
+      ...fi, remove: () => this.setState({ formIngredients: s.formIngredients.filter((_, j) => j !== i) })
+    }));
+    const formSteps = s.formSteps.map((text, i) => ({
+      n: i + 1, text, remove: () => this.setState({ formSteps: s.formSteps.filter((_, j) => j !== i) })
+    }));
+
+    // ---- import preview data
+    const previewIngredients = [
+      { amount: '1 kg', name: 'Beef bones' }, { amount: '500 g', name: 'Beef brisket' },
+      { amount: '400 g', name: 'Rice noodles' }, { amount: '1', name: 'Onion, charred' },
+      { amount: '1 thumb', name: 'Ginger, charred' }
+    ].map((p, i, a) => ({ ...p, border: i === a.length - 1 ? 'none' : '1px solid #E7EDE2' }));
+    const previewSteps = [
+      'Char the onion and ginger, then simmer with the bones for 3 hours to build the broth.',
+      'Blanch the rice noodles and divide between bowls with sliced raw beef.',
+      'Ladle the boiling broth over the top and finish with herbs, lime and chilli.'
+    ].map((t, i) => ({ n: i + 1, text: t }));
+
+    // ---- nav active styling
+    const navOf = (key) => {
+      const active = s.page === key || (key === 'recipes' && (s.page === 'detail' || s.page === 'create'));
+      return {
+        bg: active ? (T.light ? this.hexA('#2B5748', 0.14) : this.hexA('#ffffff', 0.10)) : 'transparent',
+        fg: active ? T.fg : T.idle,
+        bar: active ? 'block' : 'none'
+      };
+    };
+    const nav = {
+      dashboard: navOf('dashboard'), recipes: navOf('recipes'), import: navOf('import'),
+      planner: navOf('planner'), shopping: navOf('shopping'), categories: navOf('categories')
+    };
+
+    const seg = (on) => ({ bg: on ? accent : 'transparent', fg: on ? '#fff' : '#5B6B61' });
+
+    // ---- meal planner grid
+    const dayMeta = [
+      { dow: 'Mon', date: '22' }, { dow: 'Tue', date: '23' }, { dow: 'Wed', date: '24' },
+      { dow: 'Thu', date: '25' }, { dow: 'Fri', date: '26' }, { dow: 'Sat', date: '27' }, { dow: 'Sun', date: '28' }
+    ];
+    const days = dayMeta.map((d, i) => ({
+      ...d, border: i === 6 ? 'none' : '1px solid #DEE5D8',
+      bg: i === 6 ? accentSoft : '#fff', dateColor: i === 6 ? accent : '#273338'
+    }));
+    const rowMeta = [
+      { label: 'Breakfast', color: '#C77A1F', soft: '#FFF4E3' },
+      { label: 'Lunch', color: '#2E7D4F', soft: '#E9F4EE' },
+      { label: 'Dinner', color: '#1E6FA0', soft: '#E6F2FB' },
+      { label: 'Snack', color: '#B23E6B', soft: '#FBE9F0' }
+    ];
+    const recipeNames = RAW.map(r => r.title);
+    const plannerRows = rowMeta.map((rm, ri) => ({
+      label: rm.label, color: rm.color, soft: rm.soft,
+      border: ri === rowMeta.length - 1 ? 'none' : '1px solid #DEE5D8',
+      cells: dayMeta.map((_, ci) => {
+        const key = ri + '-' + ci;
+        const recipe = s.planner[key];
+        const editing = s.plannerEditing === key;
+        return {
+          border: ci === 6 ? 'none' : '1px solid #DEE5D8',
+          recipe, hasRecipe: !!recipe && !editing, editing, empty: !recipe && !editing,
+          add: () => this.setState({ plannerEditing: key }),
+          remove: () => { const p = { ...s.planner }; delete p[key]; this.setState({ planner: p }); },
+          options: recipeNames.slice(0, 5).map(nm => ({
+            label: nm, pick: () => { const p = { ...s.planner }; p[key] = nm; this.setState({ planner: p, plannerEditing: null }); }
+          }))
+        };
+      })
+    }));
+
+    // ---- shopping list
+    const shopRaw = [
+      { letter: 'A', items: [{ amount: '2 pcs', name: 'Avocado', recipes: ['Avocado Toast'] }] },
+      { letter: 'B', items: [
+        { amount: '1 bunch', name: 'Basil', recipes: ['Caprese'] },
+        { amount: '500 g', name: 'Beef brisket', recipes: ['Beef Pho', 'Bourguignon'] },
+        { amount: '1 loaf', name: 'Baguette', recipes: ['Banh Mi'] }
+      ] },
+      { letter: 'E', items: [{ amount: '4 pcs', name: 'Eggs', recipes: ['Carbonara'] }] },
+      { letter: 'G', items: [{ amount: '3 cloves', name: 'Garlic', recipes: ['Curry', 'Bourguignon'] }] },
+      { letter: 'P', items: [
+        { amount: '150 g', name: 'Pancetta', recipes: ['Carbonara'] },
+        { amount: '400 g', name: 'Rice noodles', recipes: ['Beef Pho'] }
+      ] },
+      { letter: 'T', items: [{ amount: '4 pcs', name: 'Tomatoes', recipes: ['Caprese'] }] }
+    ];
+    let shoppingCount = 0;
+    const shoppingGroups = shopRaw.map(g => ({
+      letter: g.letter,
+      items: g.items.map(it => {
+        shoppingCount++;
+        const done = !!s.checked[it.name];
+        return {
+          amount: it.amount, name: it.name, done,
+          recipes: it.recipes.map(r => ({ label: r })),
+          toggle: () => this.setState({ checked: { ...s.checked, [it.name]: !done } }),
+          boxBg: done ? accent : '#fff',
+          boxBorder: done ? '2px solid ' + accent : '2px solid #C5CFBE',
+          strike: done ? 'line-through' : 'none',
+          amountColor: done ? '#AFBCB0' : '#2B332E',
+          nameColor: done ? '#AFBCB0' : '#48564E'
+        };
+      })
+    }));
+
+    // ---- categories & tags
+    const catList = s.catNames[s.catTab];
+    const catDots = { Italian: '#B5421F', Vietnamese: '#2E7D4F', Thai: '#B5781F', French: '#7E3A66', Breakfast: '#C77A1F', Dessert: '#B23E6B' };
+    const catRows = catList.map((name, i) => {
+      const editing = s.catEditing === (s.catTab + i);
+      return {
+        name, editing, notEditing: !editing,
+        dot: catDots[name] || accent,
+        edit: () => this.setState({ catEditing: s.catTab + i }),
+        save: () => this.setState({ catEditing: null }),
+        cancel: () => this.setState({ catEditing: null })
+      };
+    });
+
+    return {
+      accent, accentDeep, accentSoft, sidebar, sidebar2, sidebarLine, sidebarFg, sidebarBar, radius,
+      nav,
+      isDashboard: s.page === 'dashboard', isRecipes: s.page === 'recipes',
+      isDetail: s.page === 'detail', isCreate: s.page === 'create',
+      isImport: s.page === 'import', isPlanner: s.page === 'planner',
+      isShopping: s.page === 'shopping', isCategories: s.page === 'categories',
+      navDashboard: () => this.go('dashboard'), navRecipes: () => this.go('recipes'),
+      navImport: () => this.go('import'), navPlanner: () => this.go('planner'),
+      navShopping: () => this.go('shopping'), navCategories: () => this.go('categories'),
+      navDetail: () => this.go('detail'), navCreate: () => this.go('create'),
+      isVarA: s.dashVar === 'a', isVarB: s.dashVar === 'b',
+      varA: seg(s.dashVar === 'a'), varB: seg(s.dashVar === 'b'),
+      setVarA: () => this.setState({ dashVar: 'a' }), setVarB: () => this.setState({ dashVar: 'b' }),
+      recipes, recent, today, upcoming, ingredients, steps,
+      formIngredients, formSteps,
+      addIngredient: () => this.setState({ formIngredients: [...s.formIngredients, { q: '', u: '', n: '' }] }),
+      addStep: () => this.setState({ formSteps: [...s.formSteps, ''] }),
+      notPreview: !s.importPreview, isPreview: s.importPreview,
+      isTabUrl: s.importTab === 'url', isTabText: s.importTab === 'text',
+      tabUrl: seg(s.importTab === 'url'), tabText: seg(s.importTab === 'text'),
+      setTabUrl: () => this.setState({ importTab: 'url' }), setTabText: () => this.setState({ importTab: 'text' }),
+      doParse: () => this.setState({ importPreview: true }), cancelPreview: () => this.setState({ importPreview: false }),
+      previewIngredients, previewSteps,
+      days, plannerRows,
+      shoppingGroups, shoppingCount,
+      catTabCat: seg(s.catTab === 'categories'), catTabTag: seg(s.catTab === 'tags'),
+      setCatCategories: () => this.setState({ catTab: 'categories', catEditing: null }),
+      setCatTags: () => this.setState({ catTab: 'tags', catEditing: null }),
+      catPlaceholder: s.catTab === 'categories' ? 'New category name...' : 'New tag name...',
+      catRows
+    };
+  }
+}
+</script>
+</body>
+</html>
